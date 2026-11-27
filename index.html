@@ -3,8 +3,8 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Tools</title>
-    <meta name="description" content="A list of small tools: sport and training, browser extensions and developer utilities.">
+    <title>Projects</title>
+    <meta name="description" content="A short list of tools and libraries.">
     <meta name="color-scheme" content="dark">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23818cf8'/><path d='M11 21 21 11M13 11h8v8' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>">
     <style>
@@ -193,11 +193,11 @@
 <body>
 <main>
     <header>
-        <h1>Tools</h1>
+        <h1>Projects</h1>
         <p>Small things built to solve everyday problems.</p>
     </header>
     <div id="projects"></div>
-    <noscript><p>Enable JavaScript to see the list of tools.</p></noscript>
+    <noscript><p>Enable JavaScript to see the list of projects.</p></noscript>
 </main>
 
 <script>
@@ -205,17 +205,31 @@
     // url:    the live app, or the source when there is no app
     // source: optional, set it when url is a live app and you also want to link the source
     // image:  a 16:10 screenshot, or
-    // file + code: a snippet shown when there is nothing to screenshot
+    // lib + code: package name and snippet, shown when there is nothing to screenshot
     const github = "https://github.com/florianpasteur/";
 
     const groups = [
         {
-            title: "Sport & games",
+            title: "Tools",
             accent: "#fb923c",
             projects: [
                 { name: "Tri Race Calculator", description: "Predict a triathlon finish time from distances and target paces.", url: "tri-race-plan/", source: github + "tri-race-plan", image: "screenshots/tri-race-calculator.webp" },
-                { name: "Mölkky Score", description: "Score board for a game of Mölkky.", url: "archive/molky-score/", image: "screenshots/molkky-score.webp" },
-                { name: "GPX Tools", description: "Add waypoints, trim and anonymise GPX files, and find water points along a route.", url: github + "gpx-tools", file: "add-waypoints.js", code: `import { addKmlToGpx, POIType }
+                { name: "Zwift Controllers Toolbox", description: "See Zwift controller presses live, send them to MQTT and control a smart trainer.", url: "https://zwift-controllers-toolbox.netlify.app/", image: "screenshots/zwift-controllers-toolbox.webp" },
+                { name: "POI Map", description: "Map of water points, toilets, stores, stations and campsites for runs and rides.", url: "https://poi-map.netlify.app/", image: "screenshots/poi-map.webp" },
+            ],
+        },
+        {
+            title: "Libs",
+            accent: "#818cf8",
+            projects: [
+                { name: "Garmin Connect", description: "JavaScript library to read and write Garmin Connect data (a fork).", url: github + "garmin-connect", lib: "@flow-js/garmin-connect", code: `const activities =
+  await GCClient.getActivities(
+    0,
+    10,
+    ActivityType.Running,
+    ActivitySubType.Outdoor
+  );` },
+                { name: "GPX Tools", description: "Add waypoints, trim and anonymise GPX files, and find water points along a route.", url: github + "gpx-tools", lib: "@flow-js/gpx-tools", code: `import { addKmlToGpx, POIType }
   from '@flow-js/gpx-tools';
 
 const result = await addKmlToGpx(
@@ -224,101 +238,22 @@ const result = await addKmlToGpx(
   POIType.OVERLOOK,
   2000 // metres
 );` },
-                { name: "TriDot Client", description: "Unofficial JavaScript client for the TriDot athlete API.", url: github + "tridot", file: "quick-start.js", code: `const tridot = createClient({
+                { name: "TriDot Client", description: "Unofficial JavaScript client for the TriDot athlete API.", url: github + "tridot", lib: "@flow-js/tridot", code: `const tridot = createClient({
   token: profile.authToken,
   athleteId: profile.athleteId,
 });
 
 const day = await tridot
   .dayDetails('2026-07-30');` },
-                { name: "Zwift Smart Fan", description: "Drive a DIY fan from Zwift or ANT+ power, speed and heart rate.", url: github + "zwift-smart-fan-controller", image: "screenshots/zwift-smart-fan.webp" },
-                { name: "Zwift Smart Fan (Python)", description: "Python version of the smart fan, made to start on boot.", url: github + "zwift-smart-fan-controller-python", file: "zwift-fan.py", code: `node = Node()
-node.set_network_key(
-    0x00, ANTPLUS_NETWORK_KEY)
-
-devices = [
-    PowerMeter(node),
-    HeartRate(node),
-]` },
-                { name: "Cycling Streaming Toolbox", description: "Read ANT+ bike sensors for indoor cycling streams.", url: github + "cycling-streaming-toolbox", file: "index.js", code: `const stick = new Ant.GarminStick3;
-const sensor =
-  new Ant.SpeedCadenceSensor(stick);
-
-sensor.on('speedData', data => {
-  console.log(data.CalculatedSpeed);
-});` },
-            ],
-        },
-        {
-            title: "Browser extensions & scripts",
-            accent: "#2dd4bf",
-            projects: [
                 { name: "Tampermonkey Scripts", description: "A collection of userscripts for sport, work and music sites.", url: github + "tampermonkey-extensions", image: "screenshots/tampermonkey-scripts.webp" },
-                { name: "Google Meet Exit Alert", description: "Asks for confirmation before you leave a call.", url: github + "google-meet-alert-on-exit-chrome-extension", image: "screenshots/google-meet-exit-alert.webp" },
-                { name: "Trello Automator", description: "Adds extra features to Trello.", url: github + "trello-automator", file: "manifest.json", code: `{
-  "name": "Trello Automator Extension",
-  "content_scripts": [{
-    "matches": [
-      "https://trello.com/*"
-    ]
-  }]
-}` },
-                { name: "Confluence Downloader", description: "Export Confluence pages as Markdown.", url: github + "confluence-downloader", image: "screenshots/confluence-downloader.webp" },
-                { name: "Eduflow Downloader", description: "Download Eduflow content as Markdown with its assets.", url: github + "eduflow-downloader", file: "manifest.json", code: `{
-  "name": "Eduflow downloader",
-  "content_scripts": [{
-    "matches": [
-      "https://app.eduflow.com/*"
-    ]
-  }]
-}` },
-                { name: "Rise UX Improvements", description: "New tab buttons, a wider sidebar and schema copy for Rise.", url: github + "rise-ux-improvement", image: "screenshots/rise-ux-improvements.webp" },
-                { name: "Mettl UX Improvements", description: "Adds a tag filter to Mettl.", url: github + "mettl-ux-improvement", file: "popup.html", code: `<fieldset>
-  <legend>Preferences</legend>
-  <label>
-    <input type="checkbox"
-           id="tagFilter">
-    Tag filter
-  </label>
-</fieldset>` },
-            ],
-        },
-        {
-            title: "Developer & content",
-            accent: "#818cf8",
-            projects: [
-                { name: "Icon Library", description: "Frequently used icons in one place.", url: github + "icon-library", image: "screenshots/icon-library.webp" },
-                { name: "Node Utils", description: "Small shared helpers for Node.js scripts.", url: github + "node-utils", file: "example.js", code: `import { readJson, writeJson }
-  from "utils";
+                { name: "Node Utils", description: "Small shared helpers for Node.js scripts.", url: github + "node-utils", lib: "@flow-js/utils", code: `import { readJson, writeJson }
+  from '@flow-js/utils';
 
 const data =
   await readJson('my-file.json');
 
 await writeJson('copy.json', data);` },
-                { name: "Markdown OBS Teleprompter", description: "Read a Markdown script while controlling OBS recording.", url: github + "markdown-obs-teleprompter", file: "index.ts", code: `const options =
-  yargs(hideBin(process.argv))
-    .option('ffmpeg', {
-      type: 'string',
-      description:
-        'Location of FFMPEG binary',
-    })` },
-                { name: "Mockup Generator", description: "Place screenshots inside browser, app window or monitor mockups.", url: github + "mockup-generator", file: "terminal", code: `Usage:
-
-  browser | app | monitor
-  inputFile [outputFile]` },
-                { name: "Confluence to AsciiDoc", description: "Command line import of Confluence pages into AsciiDoc.", url: github + "confluence-to-asciidoc", file: "terminal", code: `$ confluence-to-asciidoc --help
-
-  --import  url of the page to import
-  --output  path to save the files
-  --login   run login mechanism
-  --headed  run with headed browser` },
-                { name: "Slide SVG Converter", description: "Turn a Google Slides SVG export into a clickable, animated graphic.", url: github + "google-slide-svg-converter", file: "svg-converter.html", code: `<input id="svgInput"
-       type="file"
-       accept="image/svg+xml">
-
-<a id="download" download>
-  Download
-</a>` },
+                { name: "Icon Library", description: "Frequently used icons in one place.", url: github + "icon-library", image: "screenshots/icon-library.webp" },
             ],
         },
     ];
@@ -329,14 +264,14 @@ await writeJson('copy.json', data);` },
         return node;
     }
 
-    function preview({ name, image, file, code }) {
+    function preview({ image, lib, code }) {
         if (image) {
             return element("img", { src: image, alt: "", width: 960, height: 600, loading: "lazy" });
         }
         return element("div", { className: "window" },
             element("div", { className: "bar" },
                 element("i", {}), element("i", {}), element("i", {}),
-                element("span", { textContent: file })),
+                element("span", { textContent: lib })),
             element("pre", {}, element("code", { textContent: code })));
     }
 
