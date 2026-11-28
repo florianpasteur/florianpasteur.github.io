@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3d2417"/>
+      <stop offset="1" stop-color="#0d0d14"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#000" flood-opacity=".55"/>
+    </filter>
+    <clipPath id="map">
+      <rect x="80" y="60" width="800" height="480" rx="22"/>
+    </clipPath>
+    <path id="pin" d="M0 0C-8-14-30-27-30-50a30 30 0 1 1 60 0C30-27 8-14 0 0Z" stroke="#fff" stroke-width="3"/>
+  </defs>
+
+  <rect width="960" height="600" fill="url(#bg)"/>
+  <g filter="url(#shadow)">
+    <rect x="80" y="60" width="800" height="480" rx="22" fill="#15151e"/>
+  </g>
+
+  <!-- Map: water, parks and roads -->
+  <g clip-path="url(#map)">
+    <path d="M80 60h170c10 60-60 90-40 160s-60 110-130 120Z" fill="#14273d"/>
+    <path d="M640 540c-30-80 40-110 100-120s70-70 140-90v210Z" fill="#14273d"/>
+    <path d="M520 90l120 20-10 100-130-20Z" fill="#17291f"/>
+    <path d="M300 400l110-30 40 100-120 40Z" fill="#17291f"/>
+    <g fill="none" stroke="#2b2b3d" stroke-width="12" stroke-linecap="round">
+      <path d="M60 470C240 420 330 280 520 270S760 180 900 140"/>
+      <path d="M330 40c10 140 130 180 150 300s90 150 110 220"/>
+    </g>
+    <g fill="none" stroke="#232333" stroke-width="6" stroke-linecap="round">
+      <path d="M90 380l230 30M470 60l-40 200M520 270l210 130M690 70l30 150 170 70M240 220l180 20M180 560l150-130"/>
+    </g>
+    <!-- A route -->
+    <path d="M178 478C250 450 250 360 340 350S430 250 520 270s90 110 180 80 50-150 120-190" fill="none" stroke="#fb923c" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="178" cy="478" r="14" fill="#fff" stroke="#fb923c" stroke-width="7"/>
+    <circle cx="820" cy="160" r="14" fill="#fb923c" stroke="#fff" stroke-width="5"/>
+  </g>
+  <rect x="80" y="60" width="800" height="480" rx="22" fill="none" stroke="#3a3a4c" stroke-width="2"/>
+
+  <!-- Water point -->
+  <g transform="translate(300 340)">
+    <use href="#pin" fill="#0891b2"/>
+    <path d="M0-67c8 11 13 17 13 24a13 13 0 0 1-26 0c0-7 5-13 13-24Z" fill="#fff"/>
+  </g>
+  <!-- Toilets -->
+  <g transform="translate(410 190)">
+    <use href="#pin" fill="#16a34a"/>
+    <text y="-42" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="23" font-weight="800" fill="#fff" text-anchor="middle">WC</text>
+  </g>
+  <!-- Store -->
+  <g transform="translate(540 262)">
+    <use href="#pin" fill="#d97706"/>
+    <path d="M-15-56h30l-3 24h-24Z" fill="#fff"/>
+    <path d="M-7-56v-4a7 7 0 0 1 14 0v4" fill="none" stroke="#fff" stroke-width="4"/>
+  </g>
+  <!-- Train station -->
+  <g transform="translate(750 322)">
+    <use href="#pin" fill="#7c3aed"/>
+    <rect x="-13" y="-67" width="26" height="29" rx="8" fill="#fff"/>
+    <path d="M-7-59h14" stroke="#7c3aed" stroke-width="5"/>
+    <circle cx="-6" cy="-46" r="3" fill="#7c3aed"/>
+    <circle cx="6" cy="-46" r="3" fill="#7c3aed"/>
+    <path d="M-7-38l-5 8M7-38l5 8" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <!-- Campsite -->
+  <g transform="translate(470 450)">
+    <use href="#pin" fill="#65a30d"/>
+    <path d="M0-67l19 31h-38Z" fill="#fff"/>
+    <path d="M0-52l8 16h-16Z" fill="#65a30d"/>
+  </g>
+</svg>
